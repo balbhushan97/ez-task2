@@ -11,3 +11,50 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+.board {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+
+@media (max-width: 768px) {
+  .board {
+    flex-direction: column;
+  }
+}
+
+.column {
+  background: #f4f5f7;
+  padding: 12px;
+  border-radius: 8px;
+  width: 300px;
+}
+
+.column header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.card {
+  background: white;
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.card-body {
+  cursor: grab;
+}
+
+.card-body:active {
+  cursor: grabbing;
+}
+
+.delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
