@@ -1,6 +1,7 @@
 import {
   DndContext,
   DragEndEvent,
+  DragStartEvent,
   PointerSensor,
   useSensor,
   useSensors,
@@ -13,14 +14,20 @@ import {
 import { useState } from "react";
 import { Column } from "./Column";
 import { initialBoard } from "./data";
-import { ColumnData } from "./types";
+import { CardData, ColumnData } from "./types";
+import { DragOverlay } from "@dnd-kit/core";
 
 export const KanbanBoard = () => {
   const [columns, setColumns] = useState<ColumnData[]>(initialBoard);
+  const [activeCard, setActiveCard] = useState<{
+    card: CardData;
+    columnId: string;
+  } | null>(null);
 
   const sensors = useSensors(useSensor(PointerSensor));
 
   const onDragEnd = ({ active, over }: DragEndEvent) => {
+    setActiveCard(null);
     if (!over) return;
 
     const [fromColId, cardId] = String(active.id).split(":");
@@ -74,8 +81,28 @@ export const KanbanBoard = () => {
     });
   };
 
+  const onDragStart = ({ active }: DragStartEvent) => {
+    const [columnId, cardId] = String(active.id).split(":");
+
+    const column = columns.find((c) => c.id === columnId);
+    const card = column?.cards.find((c) => c.id === cardId);
+
+    if (card) {
+      setActiveCard({ card, columnId });
+    }
+  };
+
+  const onDragCancel = () => {
+    setActiveCard(null);
+  };
+
   return (
-    <DndContext sensors={sensors} onDragEnd={onDragEnd}>
+    <DndContext
+      sensors={sensors}
+      onDragStart={onDragStart}
+      onDragEnd={onDragEnd}
+      onDragCancel={onDragCancel}
+    >
       <div className="board">
         {columns.map((col) => (
           <SortableContext
@@ -87,6 +114,11 @@ export const KanbanBoard = () => {
           </SortableContext>
         ))}
       </div>
+      <DragOverlay>
+        {activeCard ? (
+          <div className="card drag-overlay">{activeCard.card.title}</div>
+        ) : null}
+      </DragOverlay>
     </DndContext>
   );
 };

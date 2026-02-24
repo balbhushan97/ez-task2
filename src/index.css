@@ -58,3 +58,11 @@ code {
   border: none;
   cursor: pointer;
 }
+.drag-overlay {
+  padding: 8px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  width: 250px;
+  cursor: grabbing;
+}
